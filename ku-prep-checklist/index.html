@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เช็กลิสต์เตรียมตัวก่อนวันเรียน | KU AI-Assisted Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5F5F5;color:#111;font-family:"Anuphan","Leelawadee UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:17px;line-height:1.65}
+.top{background:#14171A;color:#fff;padding:12px 24px;font-weight:700;font-size:15px;letter-spacing:.03em}
+.top span{color:#3FD97F}
+main{max-width:860px;margin:0 auto;padding:24px 18px 70px}
+.hero{background:#14171A;color:#fff;border-radius:12px;padding:30px}
+.hero .eyebrow{color:#3FD97F;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.35;margin:10px 0}
+.hero p{color:#DFDFDF;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:0.8px solid #666;border-radius:30px;padding:4px 12px;font-size:13px}
+.card{background:#fff;border:0.8px solid #DFDFDF;border-radius:12px;padding:22px 24px;margin-top:18px}
+.card h2{font-size:22px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.card h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#06C755;color:#111;font-size:15px;font-weight:700;flex-shrink:0}
+.card .sub{color:#666;font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:0.8px solid #DFDFDF}
+.row:first-of-type{border-top:none}
+.row input{width:22px;height:22px;accent-color:#058739;margin-top:3px;flex-shrink:0;cursor:pointer}
+.row label{cursor:pointer;flex:1}
+.row small{display:block;color:#666;font-size:14px;line-height:1.5}
+.row:has(input:checked) b{text-decoration:line-through;color:#666;font-weight:500}
+a{color:#1E5BC6}
+.note{padding:12px 16px;background:#EAF8F0;border-radius:8px;margin:14px 0 0;font-size:15px}
+.note.warn{background:#FFF4E5}
+.note strong.t{color:#047A33}
+.note.warn strong.t{color:#9A551E}
+.bar{position:sticky;top:0;z-index:5;background:#F5F5F5;padding:12px 0 10px;border-bottom:0.8px solid #DFDFDF;margin-top:14px}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.track{height:8px;background:#DFDFDF;border-radius:8px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:#06C755;border-radius:8px;transition:width .15s}
+.status{font-size:14px;font-weight:700;color:#444}
+.status.done{color:#047A33}
+button{font:inherit;font-size:14px;border:0.8px solid #DFDFDF;background:#fff;color:#111;border-radius:8px;padding:6px 12px;cursor:pointer;transition:background-color .15s,color .15s}
+button:hover{background:#EAF8F0;color:#047A33}
+code{background:#F5F5F5;border:0.8px solid #DFDFDF;border-radius:6px;padding:1px 6px;font-size:.92em}
+footer{color:#666;font-size:13px;margin-top:26px}
+@media print{.top,.bar button{display:none}body{background:#fff;font-size:13px}.card,.hero{break-inside:avoid}.bar{position:static}}
+.dgwrap{padding:4px 0 12px 34px}.dgf{margin:10px 0 0}.dgf figcaption{font-size:14px;color:var(--ink,#111);margin-bottom:6px}.dgf a{display:block;border:0.8px solid #DFDFDF;border-radius:12px;overflow:hidden;transition:border-color .15s}.dgf a:hover{border-color:#058739}.dgf img{display:block;width:100%;height:auto}.dgf .dgd{display:none}html.theme-dark .dgf .dgl{display:none}html.theme-dark .dgf .dgd{display:block}html.theme-dark .dgf a{border-color:#343B42}.dghint{font-size:13px;color:#666;margin:8px 0 0}html.theme-dark .dghint{color:#9AA4AD}@media (max-width:600px){.dgwrap{padding-left:0}}@media print{.dgf .dgd{display:none!important}.dgf .dgl{display:block!important}}
+.ytl{display:inline-flex;align-items:center;gap:6px;font-weight:600}.ytl .yt{width:18px;height:18px;flex:none}
+</style>
+<style>
+/* ===== ธีมเดียวกับสไลด์ ===== */
+:root{--white:#FFFFFF;--mint:#EFFBF4;--mintb:#CDEBD9;--bgp:#F5F5F5;--ink:#111;--muted:#666;--border:#DFDFDF}
+body{background:var(--bgp);color:var(--ink)}
+.top{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:16px;padding:4px 24px 0;background:var(--white);color:var(--ink);border-bottom:0.8px solid var(--border);font-size:inherit;letter-spacing:0}
+.top .stripe-h{position:absolute;left:0;top:0;right:0;height:4px;display:flex}
+.top .stripe-h i{display:block;height:4px}.top .stripe-h i:first-child{width:55%;background:#06C755}.top .stripe-h i:last-child{width:45%;background:#3579EA}
+.top .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.top .mark{width:32px;height:32px;border-radius:10px;background:#06C755;display:flex;align-items:center;justify-content:center;flex:none}
+.top .mark svg{width:20px;height:20px;color:#fff}
+.top .brand b{display:block;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap}
+.top .brand small{display:block;font-size:12px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0.8px solid var(--border);border-radius:8px;background:var(--white);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--bgp);border-color:#CFCFCF}
+.btn svg{width:18px;height:18px}
+.btn:focus-visible{outline:2px solid #3579EA;outline-offset:2px}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;top:0;height:6px;width:55%;background:#06C755}
+.hero:after{content:"";position:absolute;right:0;top:0;height:6px;width:45%;background:#3579EA}
+.card{background:var(--white);border-color:var(--border)}
+.card .sub,.row small{color:var(--muted)}
+.row{border-top-color:var(--border)}
+.note{background:var(--mint);border:0.8px solid var(--mintb)}
+.note.warn{background:#FEF3C7;border-color:#F3D98B}
+.bar{background:var(--bgp);border-bottom-color:var(--border);top:60px}
+.track{background:var(--border)}
+button{background:var(--white);color:var(--ink);border-color:var(--border)}
+button:hover{background:var(--mint);color:#058739}
+.card h2 .n{background:#058739;color:#fff}
+html.theme-dark{--white:#23282D;--bgp:#14171A;--ink:#F5F5F5;--muted:#9AA4AD;--border:#343B42;--mint:#173323;--mintb:#2C5A3E;color-scheme:dark}
+html.theme-dark body{background:#101316;color:#F5F5F5}
+html.theme-dark .hero{background:#0E1114;border:0.8px solid #343B42}
+html.theme-dark .row b,html.theme-dark .card h2{color:var(--ink)}
+html.theme-dark .row:has(input:checked) b{color:#9AA4AD}
+html.theme-dark .note.warn{background:#3A2F12;border-color:#6B5620}
+html.theme-dark .note strong.t{color:#3FD97F}.note.warn strong.t{color:#F2C14E}
+html.theme-dark a{color:#7FAEF7}
+html.theme-dark code{background:#14171A;border-color:#343B42;color:#F5F5F5}
+html.theme-dark .status{color:#C9D0D6}html.theme-dark .status.done{color:#3FD97F}
+html.theme-dark .note.warn strong.t{color:#F2C14E}
+@media print{.top{display:none!important}}
+/* ===== เลือกเครื่องที่ใช้เรียน ===== */
+html[data-device="lab"] [data-for="own"],html[data-device="own"] [data-for="lab"]{display:none}
+.row.first{border-top:none}
+.pick h2{font-size:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:0.8px solid var(--border);border-radius:8px;background:var(--white);cursor:pointer;transition:background-color .15s,border-color .15s}
+.opt:hover{background:var(--bgp)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt svg{width:24px;height:24px;flex:none;margin-top:2px;color:var(--muted)}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.opt:has(input:checked){border-color:#058739;background:var(--mint)}
+.opt:has(input:checked) svg{color:#058739}
+.opt:has(input:focus-visible){outline:2px solid #3579EA;outline-offset:2px}
+.opt .tick{margin-left:auto;font-size:13px;font-weight:700;color:#047A33;visibility:hidden;white-space:nowrap}
+.opt:has(input:checked) .tick{visibility:visible}
+html.theme-dark .opt:has(input:checked){border-color:#3FD97F}
+html.theme-dark .opt:has(input:checked) svg,html.theme-dark .opt .tick{color:#3FD97F}
+@media (max-width:600px){.seg{grid-template-columns:1fr}}
+@media print{.opt:not(:has(input:checked)){display:none}.seg{grid-template-columns:1fr}}
+</style>
+<script>try{document.documentElement.dataset.device=localStorage.getItem('ku-prep-device')==='own'?'own':'lab'}catch(e){document.documentElement.dataset.device='lab'}</script>
+</head>
+<body>
+<header class="top"><div class="stripe-h"><i></i><i></i></div><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><b>Farm Mechanics KU</b><small>เช็กลิสต์เตรียมตัวก่อนวันเรียน · 23 ธ.ค. 2569</small></div></div><button class="btn" id="btheme" type="button" aria-pressed="false" title="โหมดมืด (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>โหมดมืด</span></button></header>
+<main>
+<section class="hero">
+<div class="eyebrow">เช็กลิสต์ก่อนวันเรียน</div>
+<h1>เตรียมเครื่องและบัญชีให้พร้อม ก่อนเรียน AI ช่วยพัฒนาระบบสารสนเทศเกษตร</h1>
+<p>ทำให้ครบทุกข้อก่อนวันที่ <strong>23 ธันวาคม 2569</strong> เพื่อให้ในวันเรียนได้ลงมือสร้างโปรแกรมเลย ไม่เสียเวลาติดตั้ง</p>
+<p>ไม่ต้องเคยเขียนโปรแกรมมาก่อน ทุกขั้นตอนทำตามได้ ใช้เวลารวมประมาณ 45–60 นาที</p>
+<div class="chips"><span class="chip">นิสิตชั้นปีที่ 2 · ภาควิชาเกษตรกลวิธาน</span><span class="chip">เรียนที่ห้องคอมภาควิชา · นำโน้ตบุ๊กมาเองได้</span><span class="chip">ใช้ VS Code + GitHub + AI ช่วยเขียนโค้ด</span></div>
+</section>
+
+<section class="card pick" aria-labelledby="pick-h">
+<h2 id="pick-h">ใช้เครื่องไหนเรียน</h2><p class="sub">เลือกก่อน รายการด้านล่างจะแสดงเฉพาะข้อที่ต้องทำ</p>
+<div class="seg" role="radiogroup" aria-labelledby="pick-h">
+<label class="opt"><input type="radio" name="device" value="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span><b>เครื่องห้องคอมภาควิชา</b><small>ตรวจว่ามี VS Code แล้วใช้เรียนได้เลย</small></span><span class="tick">เลือกอยู่</span></label>
+<label class="opt"><input type="radio" name="device" value="own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg><span><b>โน้ตบุ๊กส่วนตัว</b><small>ติดตั้งโปรแกรมเองตามขั้นตอนให้เสร็จก่อนวันเรียน</small></span><span class="tick">เลือกอยู่</span></label>
+</div>
+</section>
+
+<div class="bar"><div class="bar-top"><span>ความคืบหน้า <span id="count">0/0</span> <span class="status" id="state">ยังไม่เริ่ม</span></span><span><button id="reset">ล้างทั้งหมด</button> <button id="print">พิมพ์</button></span></div><div class="track"><i id="fill"></i></div></div>
+
+<section class="card" data-group>
+<h2><span class="n">1</span>เครื่องคอมพิวเตอร์</h2><p class="sub">เรียนที่ห้องคอมของภาควิชา หรือนำโน้ตบุ๊กมาเองก็ได้</p>
+<div class="row" data-for="lab"><input type="checkbox" id="l1"><label for="l1"><b>ลองเข้าห้องคอมและล็อกอินเครื่องได้</b><small>ถ้าห้องเปิด ให้ไปลองก่อนวันเรียน ใช้บัญชีที่ภาควิชากำหนด ถ้าล็อกอินไม่ได้ ให้แจ้งผู้สอนหรือเจ้าหน้าที่ห้องคอม</small></label></div>
+<div class="row" data-for="lab"><input type="checkbox" id="l2"><label for="l2"><b>เครื่องมีเบราว์เซอร์ Chrome หรือ Edge และเข้าเน็ตได้</b><small>ลองเปิด <a href="https://github.com/" target="_blank" rel="noopener">github.com</a> ถ้าหน้าเว็บขึ้นแสดงว่าใช้ได้</small></label></div>
+<div class="row" data-for="own"><input type="checkbox" id="c1"><label for="c1"><b>เตรียมโน้ตบุ๊กพร้อมสายชาร์จ</b><small>แบตเตอรี่เต็ม และมีที่ว่างในเครื่องอย่างน้อย 2 GB</small></label></div>
+<div class="row" data-for="own"><input type="checkbox" id="c2"><label for="c2"><b>มีเบราว์เซอร์ Chrome หรือ Edge รุ่นล่าสุด</b><small>ใช้เปิดดูโปรแกรมที่สร้าง และเข้าใช้ AI ผ่านเว็บ</small></label></div>
+<div class="row" data-for="own"><input type="checkbox" id="c3"><label for="c3"><b>ทดลองเชื่อมต่อ Wi-Fi มหาวิทยาลัยได้</b><small>ถ้าเข้าเน็ตไม่ได้ ให้แจ้งผู้สอนก่อนวันเรียน</small></label></div>
+<div class="note" data-for="lab"><strong class="t">อยากใช้โน้ตบุ๊กของตัวเอง?</strong> ทำได้เหมือนกัน เลือก “โน้ตบุ๊กส่วนตัว” ด้านบน แล้วติดตั้งโปรแกรมให้เสร็จก่อนวันเรียน</div>
+<div class="note" data-for="own"><strong class="t">ไม่มีโน้ตบุ๊ก หรือเครื่องมีปัญหา?</strong> ใช้เครื่องในห้องคอมของภาควิชาได้ เลือก “เครื่องห้องคอมภาควิชา” ด้านบน</div>
+</section>
+
+<section class="card" data-group>
+<h2><span class="n">2</span>VS Code</h2><p class="sub">โปรแกรมสำหรับเขียนและจัดการไฟล์โปรเจกต์ (ฟรี)</p>
+<div class="row"><input type="checkbox" id="v1"><label for="v1"><b>ดูคลิปแนะนำการติดตั้ง VS Code</b><small><a class="ytl" href="https://www.youtube.com/watch?v=FUOptuueFdk" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>วิธีดาวน์โหลด &amp; ติดตั้ง Visual Studio Code</a> · NatchaLatte Official · YouTube<br>ใช้โน้ตบุ๊กตัวเอง: ดูแล้วติดตั้งตามในข้อถัดไป · ใช้เครื่องห้องคอม: ดูเพื่อรู้จักหน้าตา VS Code ไม่ต้องติดตั้งเอง</small></label></div>
+<div class="row" data-for="lab"><input type="checkbox" id="l3"><label for="l3"><b>ตรวจว่าเครื่องในห้องคอมมี VS Code</b><small>กดปุ่ม Start แล้วพิมพ์ <code>Visual Studio Code</code> ถ้าเจอ ให้เปิดดูว่าใช้ได้ ถ้าไม่เจอ ให้แจ้งผู้สอนหรือเจ้าหน้าที่ห้องคอมก่อนวันเรียน ไม่ต้องติดตั้งเอง</small></label></div>
+<div class="row" data-for="own"><input type="checkbox" id="c4"><label for="c4"><b>ดาวน์โหลดและติดตั้ง VS Code</b><small>จาก <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> เลือกตามระบบปฏิบัติการ (Windows / macOS) ติดตั้งตามค่าเริ่มต้นได้เลย</small></label></div>
+<div class="row"><input type="checkbox" id="c5"><label for="c5"><b>เปิด VS Code ได้ปกติ</b><small>ถ้าเห็นหน้าต้อนรับ (Welcome) แสดงว่าสำเร็จ</small></label></div>
+<div class="row"><input type="checkbox" id="c6"><label for="c6"><b>ติดตั้ง Extension ชื่อ “Live Server”</b><small>กดไอคอนสี่เหลี่ยมแถบซ้าย (Extensions) → ค้นหา <code>Live Server</code> → กด Install</small></label></div>
+<div class="row"><input type="checkbox" id="c7"><label for="c7"><b>ทดสอบเปิดโฟลเดอร์</b><small>สร้างโฟลเดอร์ชื่อ <code>test-vscode</code> ในเครื่อง แล้วกด File → Open Folder เลือกโฟลเดอร์นั้น</small></label></div>
+<div class="note warn" data-for="lab"><strong class="t">เครื่องห้องคอม:</strong> บางเครื่องจะล้างข้อมูลทุกครั้งที่ปิดเครื่อง ในวันเรียนอาจต้องติดตั้ง Live Server และ Copilot ใหม่ แล้ว Sign in อีกครั้ง ให้เก็บงานไว้บน GitHub หรือแฟลชไดรฟ์</div>
+</section>
+
+<section class="card" data-group>
+<h2><span class="n">3</span>สมัครบัญชี GitHub</h2><p class="sub">ใช้เก็บโค้ดของเรา ส่งงาน และเผยแพร่เว็บ</p>
+<div class="row"><input type="checkbox" id="c8"><label for="c8"><b>สมัครที่ <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></b><small>ใช้อีเมลที่เปิดอ่านได้จริง ตั้ง username สุภาพและไม่ใส่ข้อมูลส่วนตัวที่ไม่ต้องการเปิดเผย เช่น เลขบัตร หรือเบอร์โทร</small></label></div>
+<div class="row"><input type="checkbox" id="c9"><label for="c9"><b>ยืนยันอีเมลแล้ว</b><small>เปิดอีเมลจาก GitHub แล้วกดลิงก์ยืนยัน</small></label></div>
+<div class="row"><input type="checkbox" id="c10"><label for="c10"><b>เปิดการยืนยันตัวตน 2 ขั้นตอน (2FA)</b><small>Settings → Password and authentication ทำตามขั้นตอนบนหน้าจอ และเก็บรหัสกู้คืน (recovery codes) ไว้ในที่ปลอดภัย</small></label></div>
+<div class="row"><input type="checkbox" id="c11"><label for="c11"><b>จด username และรหัสผ่านไว้ในที่ที่หาเจอ</b><small>ห้ามส่งรหัสผ่านให้ใคร รวมถึงผู้สอนและเพื่อน</small></label></div>
+<div class="note"><strong class="t">GitHub เก็บอะไร:</strong> ไฟล์โค้ดและประวัติการแก้ไข ในวันเรียนจะสอนวิธีส่งโปรเจกต์ขึ้น GitHub และเปิดเป็นเว็บให้ใช้ผ่านมือถือได้</div>
+</section>
+
+<section class="card" data-group>
+<h2><span class="n">4</span>เปิดใช้ AI ผู้ช่วยเขียนโค้ด</h2><p class="sub">เลือกอย่างน้อย 1 ตัว แนะนำ GitHub Copilot Free เพราะใช้บัญชี GitHub เดียวกัน</p>
+<div class="row"><input type="checkbox" id="v2"><label for="v2"><b>ดูคลิปแนะนำ GitHub Copilot</b><small><a class="ytl" href="https://www.youtube.com/watch?v=gU42uXpZywQ" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>บทที่ 1 | บทนำสู่โลกของ GitHub Copilot</a> · Microsoft Thailand · YouTube<br>รู้ก่อนว่า Copilot ช่วยอะไรได้บ้าง ก่อนติดตั้งและทดลองใช้ในข้อถัดไป</small></label></div>
+<div class="row"><input type="checkbox" id="c12"><label for="c12"><b>ติดตั้ง Extension “GitHub Copilot” ใน VS Code</b><small>Extensions → ค้นหา <code>GitHub Copilot</code> → Install<br>ดูวิธีติดตั้งและตั้งค่า: <a class="ytl" href="https://www.youtube.com/watch?v=e1c0iwbjCik" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>Chapter 2 | Installing and Configuring GitHub Copilot</a> · YouTube</small></label></div>
+<div class="row"><input type="checkbox" id="c13"><label for="c13"><b>Sign in ด้วยบัญชี GitHub ใน VS Code</b><small>กดไอคอนบัญชีมุมซ้ายล่าง → Sign in with GitHub → อนุญาตตามที่เบราว์เซอร์ขอ</small></label></div>
+<div class="row"><input type="checkbox" id="c14"><label for="c14"><b>ทดสอบถาม Copilot หนึ่งข้อความ</b><small>เปิดแชต Copilot แล้วพิมพ์ <code>ช่วยอธิบายว่า HTML คืออะไร ใน 3 บรรทัด</code> ถ้ามีคำตอบกลับมา แสดงว่าพร้อมใช้</small></label></div>
+<div class="row"><input type="checkbox" id="c15"><label for="c15"><b>เข้าสู่ระบบ Gemini หรือ ChatGPT ผ่านเว็บ (แผนสำรอง)</b><small>ใช้เมื่อโควตา Copilot หมดหรือเข้าไม่ได้ <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> บัญชีฟรีมีโควตาจำกัด</small></label></div>
+<div class="note warn"><strong class="t">ข้อควรระวังเมื่อใช้ AI:</strong> ห้ามพิมพ์รหัสผ่าน ข้อมูลส่วนตัว หรือข้อมูลลูกค้าจริงลงในคำสั่ง และต้องตรวจผลที่ AI เขียนทุกครั้ง</div>
+<div class="note warn" data-for="lab"><strong class="t">ใช้เครื่องห้องคอม:</strong> ห้ามกดให้เบราว์เซอร์จำรหัสผ่าน และเมื่อเรียนเสร็จ ให้ Sign out GitHub ทั้งใน VS Code และในเบราว์เซอร์</div>
+<div class="note">ผู้สอนจะสาธิต Claude Code ให้ดูในคาบเรียน นิสิตไม่ต้องติดตั้งเอง</div>
+</section>
+
+<section class="card" data-group>
+<h2><span class="n">5</span>เตรียมงานจากครั้งก่อน</h2><p class="sub">ต่อยอดจากสิ่งที่เคยวิเคราะห์ไว้</p>
+<div class="row"><input type="checkbox" id="c16"><label for="c16"><b>หาภาพ Flowchart และ Swimlane ของงานใบหม่อนให้เจอ</b><small>เก็บเป็นไฟล์ภาพ (.png / .jpg) ไว้ใน Google Drive อีเมลตัวเอง หรือแฟลชไดรฟ์ เพื่อเปิดจากเครื่องไหนก็ได้ หรือถ่ายรูปจากสมุดให้ชัด</small></label></div>
+<div class="row"><input type="checkbox" id="c20"><label for="c20"><b>เปิดดู Flowchart และ Swimlane ด้านล่าง แล้วเทียบกับภาพของตัวเอง</b><small>เป็นผลวิเคราะห์ครั้งก่อนที่เขียนใหม่ให้อ่านง่าย จดกล่องที่ไม่ตรงกับภาพของกลุ่ม และลองตอบข้อสังเกตในกรอบสีเหลือง เพื่อนำมาคุยในคาบ</small></label></div>
+<div class="dgwrap"><figure class="dgf"><figcaption><b>Flowchart รับ order ใบหม่อน</b></figcaption><a class="dgl" href="assets/flow_order_light.png" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="assets/flow_order_light.png" alt="Flowchart รับ order ใบหม่อน เส้นทางหลักและจุดเชื่อม 1 เมื่อ Stock ไม่พอ" loading="lazy"></a><a class="dgd" href="assets/flow_order_dark.png" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="assets/flow_order_dark.png" alt="Flowchart รับ order ใบหม่อน เส้นทางหลักและจุดเชื่อม 1 เมื่อ Stock ไม่พอ" loading="lazy"></a></figure><figure class="dgf"><figcaption><b>Swimlane 4 ฝ่าย: ลูกค้า · เรา · Supplier · แรงงาน</b></figcaption><a class="dgl" href="assets/swim_order_light.png" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="assets/swim_order_light.png" alt="Swimlane รับ order ใบหม่อน 4 ฝ่าย" loading="lazy"></a><a class="dgd" href="assets/swim_order_dark.png" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="assets/swim_order_dark.png" alt="Swimlane รับ order ใบหม่อน 4 ฝ่าย" loading="lazy"></a></figure><p class="dghint">เส้นเขียวคือส่วนที่จะทำเป็นโปรแกรมในวันเรียน · กดภาพเพื่อเปิดขนาดเต็ม</p></div>
+<div class="row"><input type="checkbox" id="c17"><label for="c17"><b>ทบทวน Pain Point และ Input–Process–Output ของระบบ</b><small>อ่านสรุปของตัวเองคร่าวๆ ใช้เวลา 10 นาที</small></label></div>
+</section>
+
+<section class="card" data-group>
+<h2><span class="n">6</span>ทดสอบสุดท้าย (5 นาที)</h2><p class="sub">เพื่อให้มั่นใจว่าพร้อมจริง</p>
+<div class="row"><input type="checkbox" id="c18"><label for="c18"><b>สร้างไฟล์ <code>index.html</code> ในโฟลเดอร์ test-vscode ใส่ข้อความ “สวัสดี”</b><small>ใน VS Code กด New File ตั้งชื่อ index.html พิมพ์ <code>&lt;h1&gt;สวัสดี&lt;/h1&gt;</code> แล้วบันทึก (Ctrl+S)</small></label></div>
+<div class="row"><input type="checkbox" id="c19"><label for="c19"><b>คลิกขวาที่ไฟล์ → Open with Live Server แล้วเห็นข้อความในเบราว์เซอร์</b><small>ถ้าเห็นคำว่า “สวัสดี” แสดงว่าเครื่องพร้อมแล้ว</small></label></div>
+<div class="note"><strong class="t">ติดปัญหา?</strong> ถ่ายภาพหน้าจอข้อความผิดพลาด แล้วส่งให้ผู้สอนก่อนวันเรียน หรือมาก่อนเวลาเรียน 15 นาทีเพื่อแก้ร่วมกัน</div>
+</section>
+
+<footer>Farm Mechanics KU · เอกสารเตรียมตัวสำหรับนิสิต ข้อมูลเครื่องมืออ้างอิง ณ 18 ธ.ค. 2569 ขั้นตอนบนหน้าจอของโปรแกรมอาจเปลี่ยนตามรุ่น · สถานะการติ๊กบันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น</footer>
+</main>
+<script>
+"use strict";
+const KEY="ku-prep-checklist-v1",DKEY="ku-prep-device",H=document.documentElement,boxes=[...document.querySelectorAll('.row input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch{}
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.onchange=update});
+const dev=()=>H.dataset.device==="own"?"own":"lab";
+const shown=el=>{const f=el.closest("[data-for]");return !f||f.dataset.for===dev()};
+const radios=[...document.querySelectorAll('input[name="device"]')];
+radios.forEach(r=>{r.checked=r.value===dev();r.onchange=()=>{H.dataset.device=r.value;try{localStorage.setItem(DKEY,r.value)}catch{}update()}});
+function update(){const o={};boxes.forEach(b=>{if(b.checked)o[b.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}
+ document.querySelectorAll("[data-group]").forEach(g=>{let first=true;g.querySelectorAll(".row").forEach(r=>{const s=shown(r);r.classList.toggle("first",s&&first);if(s)first=false})});
+ const vis=boxes.filter(shown),n=vis.filter(b=>b.checked).length;
+ document.getElementById("count").textContent=n+"/"+vis.length;
+ document.getElementById("fill").style.width=n/vis.length*100+"%";
+ const st=document.getElementById("state");st.className="status"+(n===vis.length?" done":"");
+ st.textContent=n===vis.length?"· พร้อมแล้ว":n===0?"· ยังไม่เริ่ม":"· กำลังเตรียม"}
+document.getElementById("reset").onclick=()=>{if(confirm("ล้างการติ๊กทั้งหมด?")){boxes.forEach(b=>b.checked=false);update()}};
+document.getElementById("print").onclick=()=>window.print();
+update();
+</script><script>
+(function(){var H=document.documentElement,b=document.getElementById('btheme');function set(d){H.classList.toggle('theme-dark',d);b.setAttribute('aria-pressed',d);b.querySelector('span').textContent=d?'โหมดสว่าง':'โหมดมืด';try{localStorage.setItem('kudocdark',d?'1':'0')}catch(e){}}
+try{if(localStorage.getItem('kudocdark')==='1')set(true)}catch(e){}
+b.onclick=function(){set(!H.classList.contains('theme-dark'))};
+document.addEventListener('keydown',function(e){if((e.key==='d'||e.key==='D')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)b.click()});})();
+</script>
+</body>
+</html>

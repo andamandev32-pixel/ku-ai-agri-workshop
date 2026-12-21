@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-01 เข้าสู่ระบบ · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<!-- ใช้ style.css ไฟล์เดียว ไม่มี <style> หรือสีในหน้านี้ (กติกาข้อ 1 ใน DESIGN.md) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- data-public: หน้านี้เปิดได้โดยไม่ต้องเข้าสู่ระบบ (หน้าอื่นจะพากลับมาที่นี่) -->
+<body data-public>
+
+<!-- ===================================================================
+     S-01 เข้าสู่ระบบ · ตัวอย่างจาก Text Wireframe S-01
+     ใครเห็น: ทุกบทบาท · ไม่มีเมนู
+     FR-09 เข้าสู่ระบบ · หลังเข้าสู่ระบบ: ขาย → S-02 · คลัง → S-04 · Admin → S-03
+     ตัวเลข (1)–(4) ในคอมเมนต์ตรงกับตัวเลขใน Wireframe
+     =================================================================== -->
+
+<main class="auth">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+    </div>
+
+    <form class="card" id="loginForm" novalidate>
+      <h1 class="page-title">เข้าสู่ระบบ</h1>
+
+      <!-- (1) ช่องกรอก -->
+      <div class="field" id="f-username">
+        <label for="username">ชื่อผู้ใช้</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="เช่น sale01">
+      </div>
+      <div class="field" id="f-password">
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+      </div>
+
+      <!-- (3) ข้อความผิดพลาด -->
+      <div class="msg msg-err hidden" id="loginMsg" role="alert"></div>
+
+      <!-- (2) ปุ่มหลัก -->
+      <button class="btn-primary" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>
+        เข้าสู่ระบบ
+      </button>
+
+      <!-- (4) -->
+      <p class="muted">ลืมรหัสผ่าน? ติดต่อ Admin เพื่อรีเซ็ตรหัสผ่าน</p>
+    </form>
+
+    <!-- สาธิต: บัญชีตัวอย่างจากหน้า S-05 (ระบบจริงไม่มีส่วนนี้) -->
+    <section class="card" aria-labelledby="demoTitle">
+      <h2 class="section-title" id="demoTitle">บัญชีสาธิต</h2>
+      <p class="field-help">บัญชีตั้งต้นใช้รหัสสาธิต <b class="num">demo1234</b> · บัญชีที่ Admin เพิ่ม หรือที่ตั้งรหัสใหม่แล้ว ใช้รหัสของบัญชีนั้น · บัญชีที่ปิดใช้งานต้องให้ Admin เปิดที่หน้าผู้ใช้ก่อน</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ชื่อผู้ใช้</th>
+              <th>บทบาท</th>
+              <th>การทำงาน</th>
+            </tr>
+          </thead>
+          <tbody id="demoRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

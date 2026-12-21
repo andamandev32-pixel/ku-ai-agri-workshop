@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-03 รายการคำสั่งซื้อ · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<!-- ใช้ style.css ไฟล์เดียว ไม่มี <style> หรือสีในหน้านี้ (กติกาข้อ 1 ใน DESIGN.md) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================================
+     S-03 รายการคำสั่งซื้อและสถานะ · ตัวอย่างจาก Text Wireframe S-03
+     ใครเห็น: ทุกบทบาท (ปุ่มในตารางต่างกันตามบทบาท)
+     FR-05 ดูรายการ · FR-11 บันทึกรับเงิน · FR-06 เปลี่ยนสถานะ · BR-04 ลำดับสถานะ
+     ตัวเลข (1)–(4) ในคอมเมนต์ตรงกับตัวเลขใน Wireframe
+     =================================================================== -->
+
+<header class="topbar">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+  <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+  <span class="spacer"></span>
+  <span class="user-chip" id="userChip">เจ้าหน้าที่ขาย</span>
+  <!-- เปลี่ยนรหัสผ่านเอง (S-01b) · มือถือ: ปุ่มบนแถบบนเหลือแค่ไอคอน (.btn-label) -->
+  <a class="btn btn-sm" href="change-password.html" aria-label="เปลี่ยนรหัสผ่าน" title="เปลี่ยนรหัสผ่าน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    <span class="btn-label">เปลี่ยนรหัสผ่าน</span>
+  </a>
+  <button class="btn btn-sm" type="button" id="logoutBtn" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+    <span class="btn-label">ออกจากระบบ</span>
+  </button>
+</header>
+
+<!-- เมนูตามบทบาท (FR-10): common.js วาดให้ -->
+<nav class="menu" id="menu" aria-label="เมนูหลัก"></nav>
+
+<main class="page">
+  <div>
+    <h1 class="page-title">รายการคำสั่งซื้อ</h1>
+    <p class="muted">ติดตามสถานะและบันทึกรับเงิน ปุ่มในตารางแสดงตามบทบาทของผู้ใช้</p>
+  </div>
+
+  <!-- (1) ค้นหาและกรอง -->
+  <div class="card" role="search">
+    <div class="form-grid">
+      <div class="field">
+        <label for="search">ค้นหา</label>
+        <input id="search" type="search" placeholder="เลขที่ / ชื่อลูกค้า" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="statusFilter">สถานะ</label>
+        <select id="statusFilter">
+          <option value="">ทั้งหมด</option>
+          <option>รอชำระมัดจำ</option>
+          <option>ชำระมัดจำแล้ว</option>
+          <option>รอ Pack</option>
+          <option>รอจัดส่ง</option>
+          <option>ระหว่างจัดส่ง</option>
+          <option>ชำระสมบูรณ์</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dateFilter">วันที่รับ</label>
+        <select id="dateFilter">
+          <option value="">ทุกวัน</option>
+          <option value="today">วันนี้</option>
+          <option value="tomorrow">พรุ่งนี้</option>
+          <option value="week">7 วันข้างหน้า</option>
+          <option value="none">ไม่ระบุวัน</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ผลการกดปุ่มในตาราง -->
+  <div class="msg msg-ok hidden" id="actionMsg" role="status" aria-live="polite"></div>
+
+  <!-- ยังไม่มีข้อมูล: ให้ไปบันทึกที่ S-02 หรือเพิ่มข้อมูลตัวอย่าง -->
+  <section class="card hidden" id="emptyState">
+    <h2 class="section-title">ยังไม่มีคำสั่งซื้อในเครื่องนี้</h2>
+    <p class="muted">บันทึกคำสั่งซื้อที่หน้ารับคำสั่งซื้อ หรือเพิ่มข้อมูลตัวอย่าง 3 รายการ (ลูกค้าสมมติ) เพื่อทดลองหน้านี้</p>
+    <div class="actions">
+      <button class="btn-primary" type="button" id="demoBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        เพิ่มข้อมูลตัวอย่าง
+      </button>
+      <a class="btn" href="index.html" id="goCreate">ไปหน้ารับคำสั่งซื้อ</a>
+    </div>
+  </section>
+
+  <!-- (2) ตารางรายการ · ปุ่มในคอลัมน์ "การทำงาน" แสดงตามบทบาท (3)(4) -->
+  <div class="table-wrap" id="tableWrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>เลขที่</th>
+          <th>ลูกค้า</th>
+          <th>วันที่รับ</th>
+          <th class="num">กก.</th>
+          <th class="num">ยอดรวม</th>
+          <th>สถานะ</th>
+          <th>การทำงาน</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="muted num" id="summary"></p>
+</main>
+
+<script src="common.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

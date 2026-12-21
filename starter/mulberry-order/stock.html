@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-04 สต็อกใบหม่อน · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<!-- ใช้ style.css ไฟล์เดียว ไม่มี <style> หรือสีในหน้านี้ (กติกาข้อ 1 ใน DESIGN.md) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================================
+     S-04 สต็อกใบหม่อน · ตัวอย่างจาก Text Wireframe S-04
+     ใครเห็น: คลัง · Admin (ขายดูตารางได้อย่างเดียว)
+     FR-12 ปรับสต็อก · หน้า S-02 อ่านคงเหลือจากตารางนี้ (FR-04 ตรวจสต็อก)
+     ตัวเลข (1)–(4) ในคอมเมนต์ตรงกับตัวเลขใน Wireframe
+     =================================================================== -->
+
+<header class="topbar">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+  <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+  <span class="spacer"></span>
+  <span class="user-chip" id="userChip">เจ้าหน้าที่คลัง</span>
+  <!-- เปลี่ยนรหัสผ่านเอง (S-01b) · มือถือ: ปุ่มบนแถบบนเหลือแค่ไอคอน (.btn-label) -->
+  <a class="btn btn-sm" href="change-password.html" aria-label="เปลี่ยนรหัสผ่าน" title="เปลี่ยนรหัสผ่าน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    <span class="btn-label">เปลี่ยนรหัสผ่าน</span>
+  </a>
+  <button class="btn btn-sm" type="button" id="logoutBtn" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+    <span class="btn-label">ออกจากระบบ</span>
+  </button>
+</header>
+
+<!-- เมนูตามบทบาท (FR-10): common.js วาดให้ -->
+<nav class="menu" id="menu" aria-label="เมนูหลัก"></nav>
+
+<main class="page">
+  <div>
+    <h1 class="page-title">สต็อกใบหม่อน</h1>
+    <p class="muted">คงเหลือแยกตามชนิดใบ หน้ารับคำสั่งซื้ออ่านตัวเลขจากตารางนี้</p>
+  </div>
+
+  <!-- (1) ตารางคงเหลือ: ทุกบทบาทเห็น -->
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ชนิดใบ</th>
+          <th class="num">คงเหลือ (กก.)</th>
+          <th>ปรับล่าสุด</th>
+        </tr>
+      </thead>
+      <tbody id="stockRows"></tbody>
+    </table>
+  </div>
+
+  <!-- เจ้าหน้าที่ขาย: ดูได้อย่างเดียว แสดงข้อความนี้แทนฟอร์มปรับสต็อก -->
+  <div class="msg msg-info hidden" id="readOnlyMsg" role="status"></div>
+
+  <!-- ปรับสต็อก: ไม่แสดงให้ขาย (FR-12 = คลัง · Admin) -->
+  <form class="card" id="adjustForm" novalidate>
+    <h2 class="section-title">ปรับสต็อก</h2>
+
+    <!-- (2) ช่องกรอก -->
+    <div class="form-grid">
+      <div class="field">
+        <label for="leaf">ชนิดใบ</label>
+        <select id="leaf" name="leaf_type">
+          <option value="อ่อน">ใบอ่อน</option>
+          <option value="แก่">ใบแก่</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label" id="typeLabel">รายการ</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="typeLabel">
+          <input type="radio" name="type" id="typeIn" value="รับเข้า" checked>
+          <label for="typeIn">รับเข้า</label>
+          <input type="radio" name="type" id="typeOut" value="ตัดออก">
+          <label for="typeOut">ตัดออก</label>
+        </div>
+      </div>
+      <div class="field" id="f-qty">
+        <label for="qty">จำนวน (กก.)</label>
+        <input id="qty" name="quantity" type="number" inputmode="decimal" min="0" step="any" value="20">
+        <span class="field-error hidden" id="qtyError">จำนวนต้องมากกว่า 0</span>
+      </div>
+
+      <div class="field" id="f-reason">
+        <label for="reason">เหตุผล</label>
+        <input id="reason" name="reason" type="text" placeholder="เช่น เก็บเกี่ยวรอบใหม่ · ใบเสีย" autocomplete="off">
+        <span class="field-error hidden" id="reasonError">กรุณากรอกเหตุผล</span>
+      </div>
+      <div class="field">
+        <label for="current">คงเหลือตอนนี้ (กก.)</label>
+        <input id="current" type="number" readonly tabindex="-1">
+      </div>
+      <div class="field">
+        <label for="after">หลังปรับ (กก.)</label>
+        <input id="after" type="text" readonly tabindex="-1">
+      </div>
+    </div>
+
+    <!-- (4) ข้อความตรวจ: ตัดออกมากกว่าคงเหลือไม่ได้ -->
+    <div class="msg msg-info" id="checkMsg" role="status" aria-live="polite"></div>
+
+    <!-- (3) ปุ่ม -->
+    <div class="actions">
+      <button class="btn-primary" type="submit" id="saveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+        บันทึกการปรับสต็อก
+      </button>
+      <button class="btn" type="reset" id="resetBtn">ยกเลิก</button>
+    </div>
+
+    <!-- ผลการบันทึก -->
+    <div class="msg msg-ok hidden" id="saveMsg" role="status" aria-live="polite"></div>
+  </form>
+
+  <!-- ประวัติการปรับ: ตรวจย้อนหลังได้ว่าใครปรับ เมื่อไร เพราะอะไร -->
+  <h2 class="section-title">ประวัติการปรับสต็อก</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>เวลา</th>
+          <th>ชนิดใบ</th>
+          <th>รายการ</th>
+          <th class="num">จำนวน (กก.)</th>
+          <th class="num">คงเหลือหลังปรับ</th>
+          <th>เหตุผล</th>
+          <th>ผู้ปรับ</th>
+        </tr>
+      </thead>
+      <tbody id="logRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="stock.js"></script>
+</body>
+</html>
