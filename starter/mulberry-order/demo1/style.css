@@ -1,0 +1,314 @@
+/* =====================================================================
+   style.css · ระบบรับคำสั่งซื้อใบหม่อน (Mulberry Order)
+   Design System ตัวอย่างสำหรับ Workshop · Farm Mechanics KU
+   ---------------------------------------------------------------------
+   วิธีใช้
+   - ทุกหน้า (index.html, orders.html, stock.html ...) ลิงก์ไฟล์นี้ไฟล์เดียว
+       <link rel="stylesheet" href="style.css">
+   - ใช้สีจากตัวแปรในส่วนที่ 1 เท่านั้น ห้ามพิมพ์รหัสสีใหม่ในหน้าอื่น
+   - กติกาทั้งหมดอยู่ใน DESIGN.md · ดูหน้าตาทุกชิ้นได้ที่ preview.html
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap");
+
+/* ---------- 1. Tokens: ค่าพื้นฐาน ---------- */
+:root {
+  /* สีหลัก */
+  --brand: #06C755;          /* แถบสี โลโก้ · ไม่ใช้เป็นสีตัวอักษร */
+  --primary: #058739;        /* ปุ่มหลัก ตัวอักษรสีเขียว */
+  --primary-hover: #047A33;  /* ปุ่มหลักตอนชี้เมาส์ */
+  --on-primary: #FFFFFF;     /* ตัวอักษร/ไอคอนบนสีเขียว */
+  --blue: #3579EA;           /* ขอบช่องกรอกตอนกำลังพิมพ์ */
+
+  /* ตัวอักษรและพื้น */
+  --ink: #111111;            /* ตัวอักษรหลัก หัวข้อ ยอดเงิน */
+  --text2: #444444;          /* ป้ายช่องกรอก */
+  --muted: #666666;          /* คำอธิบาย หัวตาราง */
+  --light: #888888;          /* ข้อความตัวอย่างในช่องกรอก (placeholder) */
+  --border: #DFDFDF;         /* เส้นขอบทุกชิ้น */
+  --border-strong: #CFCFCF;  /* เส้นขอบตอนชี้เมาส์ */
+  --bg: #F5F5F5;             /* พื้นหน้าจอ */
+  --card: #FFFFFF;           /* การ์ด ช่องกรอก แถบบน */
+  --surface: #FAFAFA;        /* หัวตาราง ช่องอ่านอย่างเดียว */
+  --divider: #E8E8E8;        /* เส้นคั่นแถวในตาราง */
+
+  /* สีสถานะ: พื้น / ขอบ / ตัวอักษร (ใช้คู่กับไอคอนและคำเสมอ) */
+  --ok-bg: #EFFBF4;   --ok-border: #CDEBD9;   --ok: #058739;
+  --warn-bg: #FEF3C7; --warn-border: #F3D98B; --warn: #92400E;
+  --err-bg: #FEE2E2;  --err-border: #F5C2C2;  --err: #991B1B;  --err-field: #FFF8F8;
+  --info-bg: #EEF4FE; --info-border: #C9DCFB; --info: #1E5BC6;
+
+  /* ตัวอักษร: Anuphan ตัวเดียว */
+  --font: "Anuphan", "Leelawadee UI", Tahoma, sans-serif;
+  --fs-page: 26px;     /* หัวข้อหน้า */
+  --fs-section: 17px;  /* หัวข้อส่วน */
+  --fs-control: 15px;  /* ช่องกรอก ปุ่ม เมนู */
+  --fs-body: 14px;     /* เนื้อหา ตาราง */
+  --fs-label: 13px;    /* ป้ายช่องกรอก */
+  --fs-amount: 34px;   /* ยอดเงิน */
+
+  /* ระยะ มุม เส้น */
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+  --r-btn: 8px;        /* ปุ่ม ช่องกรอก ข้อความสถานะ */
+  --r-card: 12px;      /* การ์ด ตาราง */
+  --r-pill: 999px;     /* ป้ายสถานะ */
+  --line: 0.8px solid var(--border);
+  --focus-ring: 0 0 0 3px rgba(53, 121, 234, .15);  /* เงาเดียวที่อนุญาต */
+  --speed: 150ms;
+}
+
+/* ---------- 2. พื้นฐานของหน้า ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--primary); }
+.num, .amount-value, .table td.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.page-title { font-size: var(--fs-page); font-weight: 700; line-height: 1.25; }
+.section-title { font-size: var(--fs-section); font-weight: 700; line-height: 1.3; }
+
+/* ---------- 3. แถบบน + เมนู ---------- */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: calc(var(--space-2) + 4px) var(--space-4) var(--space-2);
+  background: var(--card);
+  border-bottom: var(--line);
+}
+.topbar::before,
+.topbar::after { content: ""; position: absolute; top: 0; height: 4px; }
+.topbar::before { left: 0; width: 55%; background: var(--brand); }
+.topbar::after { right: 0; width: 45%; background: var(--blue); }
+
+.logo {
+  width: 32px; height: 32px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--on-primary);
+}
+.logo svg { width: 20px; height: 20px; }
+.app-name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.app-name b { font-size: var(--fs-control); font-weight: 700; white-space: nowrap; }
+.app-name small { font-size: 12px; color: var(--muted); }
+.spacer { flex: 1; }
+.user-chip {
+  font-size: var(--fs-label); font-weight: 600; white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--info-bg); border: 0.8px solid var(--info-border); color: var(--info);
+}
+
+.menu {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  background: var(--card);
+  border-bottom: var(--line);
+}
+.menu a {
+  padding: 4px 12px;
+  border: 0.8px solid transparent;
+  border-radius: var(--r-btn);
+  font-size: var(--fs-control); font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color var(--speed), color var(--speed), border-color var(--speed);
+}
+.menu a:hover { background: var(--bg); color: var(--ink); }
+.menu a.active,
+.menu a[aria-current="page"] {
+  background: var(--ok-bg); border-color: var(--ok-border); color: var(--primary); font-weight: 700;
+}
+
+/* ---------- 4. การ์ด ---------- */
+.card {
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-card);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* หน้าเข้าสู่ระบบ (S-01) และตั้งรหัสผ่านใหม่ (S-01b): ไม่มีแถบเมนู การ์ดแคบอยู่กลางจอ แถบสีด้านบนเหมือน .topbar */
+.auth {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-5) var(--space-3);
+}
+.auth::before,
+.auth::after { content: ""; position: fixed; top: 0; height: 4px; }
+.auth::before { left: 0; width: 55%; background: var(--brand); }
+.auth::after { right: 0; width: 45%; background: var(--blue); }
+.auth-box { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--space-3); }
+.auth-brand { display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
+
+/* ---------- 5. ปุ่ม ---------- */
+.btn, .btn-primary, .btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 40px; padding: 0 var(--space-3);
+  border: 0.8px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--fs-control); font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;    /* ใช้กับ <a class="btn"> ได้ */
+  cursor: pointer;
+  transition: background-color var(--speed), border-color var(--speed), color var(--speed);
+}
+.btn svg, .btn-primary svg, .btn-outline svg { width: 18px; height: 18px; flex: none; }
+.btn:hover, .btn-outline:hover { background: var(--bg); border-color: var(--border-strong); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.btn-sm { height: 30px; padding: 0 10px; font-size: var(--fs-label); }
+.btn:disabled, .btn-primary:disabled, .btn-outline:disabled {
+  background: var(--surface); border-color: var(--border); color: var(--light); cursor: not-allowed;
+}
+.btn:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible, .menu a:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px;
+}
+.actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+
+/* ---------- 6. ช่องกรอก ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px var(--space-3);
+}
+.field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.field label, .field .label { font-size: var(--fs-label); font-weight: 600; color: var(--text2); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 0.8px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  font-size: var(--fs-control); font-weight: 500;
+  transition: border-color var(--speed);
+}
+.field textarea { height: auto; min-height: 80px; padding: 8px 12px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--light); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--border-strong); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--blue); box-shadow: var(--focus-ring);
+}
+.field input[readonly] { background: var(--surface); color: var(--muted); }
+.field.is-invalid input, .field.is-invalid select,
+.field input[aria-invalid="true"] { border-color: var(--err); background: var(--err-field); }
+.field-error { font-size: 12px; font-weight: 600; color: var(--err); }
+.field-help { font-size: 12px; color: var(--muted); }
+
+/* รายการเงื่อนไขที่ตรวจขณะพิมพ์ เช่น เงื่อนไขรหัสผ่าน (S-01b) · ไอคอนเปลี่ยนจากวงกลมเป็นเครื่องหมายถูกเมื่อผ่าน */
+.checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.checklist li { display: flex; align-items: center; gap: 6px; transition: color var(--speed); }
+.checklist svg { width: 14px; height: 14px; flex: none; }
+.checklist li.is-met { color: var(--ok); font-weight: 600; }
+
+/* ตัวเลือกแบบปุ่มติดกัน เช่น ใบอ่อน / ใบแก่ (ใช้ radio ข้างใน) */
+.segmented {
+  position: relative;
+  display: flex; height: 40px;
+  border: 0.8px solid var(--border); border-radius: var(--r-btn);
+  overflow: hidden; background: var(--card);
+}
+.segmented input {
+  position: absolute; left: 0; top: 0;
+  width: 1px; height: 1px; margin: 0; padding: 0; border: 0;
+  opacity: 0; pointer-events: none;
+}
+.segmented label {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  font-size: var(--fs-control); font-weight: 600; color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--speed), color var(--speed);
+}
+.segmented label + input + label { border-left: 0.8px solid var(--border); }
+.segmented input:checked + label { background: var(--ok-bg); color: var(--primary); }
+.segmented input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* ---------- 7. ข้อความสถานะ (ไอคอน + คำเสมอ) ---------- */
+.msg {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 10px 14px;
+  border: 0.8px solid; border-radius: var(--r-btn);
+  font-size: var(--fs-control); font-weight: 600;
+}
+.msg svg { width: 20px; height: 20px; flex: none; }
+.msg-ok   { background: var(--ok-bg);   border-color: var(--ok-border);   color: var(--ok); }
+.msg-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.msg-err  { background: var(--err-bg);  border-color: var(--err-border);  color: var(--err); }
+.msg-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+
+/* ---------- 8. การ์ดยอดเงิน ---------- */
+.amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.amount { background: var(--card); border: var(--line); border-radius: var(--r-card); padding: 10px 14px; }
+.amount-label { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--muted); }
+.amount-value { display: block; font-size: var(--fs-amount); font-weight: 800; line-height: 1.15; color: var(--ink); }
+
+/* ---------- 9. ตาราง + ป้ายสถานะ ---------- */
+.table-wrap { overflow-x: auto; background: var(--card); border: var(--line); border-radius: var(--r-card); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.table th {
+  text-align: left; white-space: nowrap;
+  padding: 10px 14px;
+  background: var(--surface); color: var(--muted);
+  font-size: var(--fs-label); font-weight: 600;
+  border-bottom: var(--line);
+}
+.table td { padding: 10px 14px; border-bottom: 0.8px solid var(--divider); vertical-align: middle; white-space: nowrap; }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr { transition: background-color var(--speed); }
+.table tbody tr:hover { background: var(--surface); }
+.table td.num, .table th.num { text-align: right; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 2px 10px;
+  border: 0.8px solid; border-radius: var(--r-pill);
+  font-size: var(--fs-label); font-weight: 600; white-space: nowrap;
+}
+.pill svg { width: 14px; height: 14px; flex: none; }
+.pill-ok   { background: var(--ok-bg);   border-color: var(--ok-border);   color: var(--ok); }
+.pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill-err  { background: var(--err-bg);  border-color: var(--err-border);  color: var(--err); }
+.pill-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+
+/* ---------- 10. มือถือ: เรียงเป็นคอลัมน์เดียว ---------- */
+@media (max-width: 640px) {
+  .page { padding: var(--space-3); }
+  .topbar, .menu { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .app-name small, .user-chip, .btn-label { display: none; }   /* .btn-label: ปุ่มบนแถบบนเหลือแค่ไอคอน */
+  .form-grid, .amounts { grid-template-columns: 1fr; }
+  .actions .btn, .actions .btn-primary, .actions .btn-outline { flex: 1; }
+  .page-title { font-size: 22px; }
+}
+
+/* ---------- 11. ผู้ใช้ที่ตั้งค่าให้ลดการเคลื่อนไหว ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-02 รับคำสั่งซื้อ · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<!-- ใช้ style.css ไฟล์เดียว ไม่มี <style> หรือสีในหน้านี้ (กติกาข้อ 1 ใน DESIGN.md) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================================
+     S-02 รับคำสั่งซื้อ · ตัวอย่างจาก Text Wireframe S-02
+     ใครเห็น: เจ้าหน้าที่ขาย · Admin (คลังไม่เห็นเมนูนี้)
+     FR-01 บันทึก · FR-02 ยอดรวม · FR-03 มัดจำ 50% · FR-04 ตรวจสต็อก
+     ตัวเลข (1)–(5) ในคอมเมนต์ตรงกับตัวเลขใน Wireframe
+     =================================================================== -->
+
+<!-- แถบบน: ชื่อระบบ + บทบาทผู้ใช้ + ออกจากระบบ -->
+<header class="topbar">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+  <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+  <span class="spacer"></span>
+  <span class="user-chip" id="userChip">เจ้าหน้าที่ขาย</span>
+  <!-- เปลี่ยนรหัสผ่านเอง (S-01b) · มือถือ: ปุ่มบนแถบบนเหลือแค่ไอคอน (.btn-label) -->
+  <a class="btn btn-sm" href="change-password.html" aria-label="เปลี่ยนรหัสผ่าน" title="เปลี่ยนรหัสผ่าน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    <span class="btn-label">เปลี่ยนรหัสผ่าน</span>
+  </a>
+  <button class="btn btn-sm" type="button" id="logoutBtn" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+    <span class="btn-label">ออกจากระบบ</span>
+  </button>
+</header>
+
+<!-- (1) เมนูตามบทบาท (FR-10): common.js วาดเมนูให้ตามบทบาท
+     ขาย = รับคำสั่งซื้อ · รายการคำสั่งซื้อ · สต็อก / คลังไม่เห็นเมนูหน้านี้ -->
+<nav class="menu" id="menu" aria-label="เมนูหลัก"></nav>
+
+<main class="page">
+  <div>
+    <h1 class="page-title">รับคำสั่งซื้อ</h1>
+    <p class="muted">กรอกจำนวนและราคา ระบบคำนวณยอดและตรวจสต็อกให้ทันที</p>
+  </div>
+
+  <!-- บทบาทที่ไม่มีสิทธิ์ (คลัง): แสดงข้อความนี้แทนฟอร์ม ตาม SRS 6.10 -->
+  <div class="msg msg-err hidden" id="accessMsg" role="alert"></div>
+
+  <form id="orderForm" class="card" novalidate>
+    <h2 class="section-title">ข้อมูลคำสั่งซื้อ</h2>
+
+    <!-- (2) ช่องกรอก 3 คอลัมน์ · มือถือเรียงคอลัมน์เดียว -->
+    <div class="form-grid">
+      <div class="field" id="f-customer">
+        <label for="customer">ชื่อลูกค้า</label>
+        <input id="customer" name="customer_name" type="text" placeholder="เช่น ลูกค้า ก" autocomplete="off">
+        <span class="field-error hidden" id="customerError">กรุณากรอกชื่อลูกค้า</span>
+      </div>
+      <div class="field">
+        <label for="phone">เบอร์โทร</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="0X-XXXX-XXXX" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="channel">ช่องทาง</label>
+        <select id="channel" name="channel">
+          <option value="โทรสั่ง">โทรสั่ง</option>
+          <option value="online">online</option>
+          <option value="walk-in">walk-in</option>
+          <option value="pre-order">pre-order</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="label" id="leafLabel">ชนิดใบ</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="leafLabel">
+          <input type="radio" name="leaf_type" id="leafYoung" value="อ่อน" checked>
+          <label for="leafYoung">ใบอ่อน</label>
+          <input type="radio" name="leaf_type" id="leafOld" value="แก่">
+          <label for="leafOld">ใบแก่</label>
+        </div>
+      </div>
+      <div class="field" id="f-qty">
+        <label for="qty">จำนวน (กก.)</label>
+        <input id="qty" name="quantity" type="number" inputmode="decimal" min="0" step="any" value="10">
+        <span class="field-error hidden" id="qtyError">จำนวนต้องมากกว่า 0</span>
+      </div>
+      <div class="field" id="f-price">
+        <label for="price">ราคา/กก. (บาท)</label>
+        <input id="price" name="unit_price" type="number" inputmode="decimal" min="0" step="any" value="50">
+        <span class="field-error hidden" id="priceError">ราคาต้องมากกว่า 0</span>
+      </div>
+
+      <div class="field">
+        <label for="needDate">วันที่ต้องการรับ</label>
+        <input id="needDate" name="need_date" type="date">
+      </div>
+      <div class="field">
+        <label for="delivery">การรับสินค้า</label>
+        <select id="delivery" name="delivery">
+          <option value="ส่ง">ส่ง</option>
+          <option value="รับเอง">รับเอง</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stock">สต็อกปัจจุบัน (กก.)</label>
+        <input id="stock" type="number" readonly tabindex="-1">
+        <span class="field-help" id="stockHelp">อ่านอย่างเดียว · ปรับได้ที่หน้าสต็อก</span>
+      </div>
+    </div>
+
+    <!-- (3) ข้อความสถานะ: ไอคอน + คำ เปลี่ยนสีตามผลตรวจ (JS เปลี่ยน class และไอคอน) -->
+    <div class="msg msg-ok" id="stockMsg" role="status" aria-live="polite">สต็อกเพียงพอ</div>
+
+    <!-- (4) ยอดเงิน 3 ช่อง -->
+    <div class="amounts">
+      <div class="amount"><span class="amount-label">ยอดคำสั่งซื้อ</span><span class="amount-value" id="total">฿0.00</span></div>
+      <div class="amount"><span class="amount-label">มัดจำ 50%</span><span class="amount-value" id="deposit">฿0.00</span></div>
+      <div class="amount"><span class="amount-label">ยอดคงเหลือ</span><span class="amount-value" id="balance">฿0.00</span></div>
+    </div>
+
+    <!-- (5) ปุ่ม: หลัก 1 ปุ่ม + ปุ่มรอง -->
+    <div class="actions">
+      <button class="btn-primary" type="submit" id="saveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+        บันทึกคำสั่งซื้อ
+      </button>
+      <button class="btn" type="reset" id="resetBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        ล้างค่า
+      </button>
+    </div>
+
+    <!-- ผลการบันทึก: ซ่อนไว้ แสดงหลังกดบันทึก -->
+    <div class="msg msg-info hidden" id="saveMsg" role="status" aria-live="polite"></div>
+  </form>
+</main>
+
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

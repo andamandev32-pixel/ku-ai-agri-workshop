@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-05 จัดการผู้ใช้ · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<!-- ใช้ style.css ไฟล์เดียว ไม่มี <style> หรือสีในหน้านี้ (กติกาข้อ 1 ใน DESIGN.md) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================================
+     S-05 จัดการผู้ใช้และสิทธิ์ · ตัวอย่างจาก Text Wireframe S-05
+     ใครเห็น: Admin เท่านั้น (อธิบาย / สาธิต)
+     FR-13 จัดการผู้ใช้ · 1 คน = 1 บทบาท · ใช้ "ปิดใช้งาน" แทนการลบ
+     ตัวเลข (1)–(4) ในคอมเมนต์ตรงกับตัวเลขใน Wireframe
+     =================================================================== -->
+
+<header class="topbar">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+  <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+  <span class="spacer"></span>
+  <span class="user-chip" id="userChip">Admin (เจ้าของร้าน)</span>
+  <!-- เปลี่ยนรหัสผ่านเอง (S-01b) · มือถือ: ปุ่มบนแถบบนเหลือแค่ไอคอน (.btn-label) -->
+  <a class="btn btn-sm" href="change-password.html" aria-label="เปลี่ยนรหัสผ่าน" title="เปลี่ยนรหัสผ่าน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    <span class="btn-label">เปลี่ยนรหัสผ่าน</span>
+  </a>
+  <button class="btn btn-sm" type="button" id="logoutBtn" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+    <span class="btn-label">ออกจากระบบ</span>
+  </button>
+</header>
+
+<!-- เมนูตามบทบาท (FR-10): common.js วาดให้ · เมนู "ผู้ใช้" เห็นเฉพาะ Admin -->
+<nav class="menu" id="menu" aria-label="เมนูหลัก"></nav>
+
+<main class="page">
+  <div>
+    <h1 class="page-title">จัดการผู้ใช้และสิทธิ์</h1>
+    <p class="muted">หนึ่งคนมีหนึ่งบทบาท ถ้าเลิกใช้งานให้ปิดใช้งาน ไม่ลบ เพื่อให้ประวัติยังตรวจย้อนหลังได้</p>
+  </div>
+
+  <!-- บทบาทอื่นที่เปิดหน้านี้: แจ้งไม่มีสิทธิ์ ไม่แสดงข้อมูล -->
+  <div class="msg msg-err hidden" id="accessMsg" role="alert"></div>
+
+  <!-- ส่วนที่มี data-admin-only แสดงเฉพาะ Admin -->
+  <!-- (4) ข้อความแจ้งผล -->
+  <div class="msg msg-ok hidden" id="resultMsg" data-admin-only role="status" aria-live="polite"></div>
+
+  <!-- (1) ตารางผู้ใช้ -->
+  <div class="table-wrap" data-admin-only>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ชื่อผู้ใช้</th>
+          <th>บทบาท</th>
+          <th>สถานะ</th>
+          <th>การทำงาน</th>
+        </tr>
+      </thead>
+      <tbody id="userRows"></tbody>
+    </table>
+  </div>
+
+  <!-- (2)(3) เพิ่มผู้ใช้ / แก้ไขผู้ใช้ (กด "แก้ไข" ในตารางเพื่อสลับเป็นโหมดแก้ไข) -->
+  <form class="card" id="userForm" novalidate data-admin-only>
+    <h2 class="section-title" id="formTitle">เพิ่มผู้ใช้</h2>
+
+    <div class="form-grid">
+      <div class="field" id="f-username">
+        <label for="username">ชื่อผู้ใช้</label>
+        <input id="username" name="username" type="text" placeholder="ชื่อสำหรับเข้าระบบ เช่น sale02" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="field-error hidden" id="usernameError"></span>
+        <span class="field-help" id="usernameHelp">a–z, 0–9 หรือ _ ยาว 3–20 ตัว</span>
+      </div>
+      <div class="field" id="f-role">
+        <label for="role">บทบาท</label>
+        <select id="role" name="role">
+          <option value="">เลือกบทบาท</option>
+          <option value="admin">Admin (เจ้าของร้าน)</option>
+          <option value="sales">เจ้าหน้าที่ขาย</option>
+          <option value="warehouse">เจ้าหน้าที่คลัง</option>
+        </select>
+        <span class="field-error hidden" id="roleError"></span>
+      </div>
+      <div class="field" id="f-password">
+        <label for="password">รหัสผ่านชั่วคราว</label>
+        <input id="password" name="temp_password" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัว">
+        <span class="field-error hidden" id="passwordError"></span>
+        <span class="field-help" id="passwordHelp">ผู้ใช้ต้องเปลี่ยนเมื่อเข้าสู่ระบบครั้งแรก</span>
+      </div>
+    </div>
+
+    <!-- (3) ปุ่ม: โหมดเพิ่ม = เพิ่มผู้ใช้ · โหมดแก้ไข = บันทึกการแก้ไข + รีเซ็ตรหัสผ่าน -->
+    <div class="actions">
+      <button class="btn-primary" type="submit" id="submitBtn">
+        <span id="submitIcon"></span><span id="submitText">เพิ่มผู้ใช้</span>
+      </button>
+      <button class="btn hidden" type="button" id="resetPwBtn"></button>
+      <button class="btn" type="button" id="cancelBtn">ล้างค่า</button>
+    </div>
+  </form>
+
+  <p class="field-help" data-admin-only>ต้นแบบนี้ไม่เก็บตัวรหัสผ่าน เก็บแค่ค่า hash ในเบราว์เซอร์เพื่อสาธิต · ใช้รหัสสมมติเท่านั้น · ระบบจริงต้อง hash ที่ Backend และตรวจสิทธิ์ Admin ที่ Backend ทุกครั้ง</p>
+</main>
+
+<script src="common.js"></script>
+<script src="users.js"></script>
+</body>
+</html>

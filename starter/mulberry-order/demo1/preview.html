@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวอย่างชิ้นส่วน · ระบบรับคำสั่งซื้อใบหม่อน</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- หน้านี้ใช้ดูหน้าตาทุกชิ้นใน style.css เท่านั้น ไม่ใช่หน้าจอของระบบ -->
+<header class="topbar">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+  <span class="app-name"><b>ระบบรับคำสั่งซื้อใบหม่อน</b><small>Mulberry Order</small></span>
+  <span class="spacer"></span>
+  <span class="user-chip">เจ้าหน้าที่ขาย</span>
+  <button class="btn btn-sm" type="button">ออกจากระบบ</button>
+</header>
+<nav class="menu" aria-label="เมนูหลัก">
+  <a href="#" aria-current="page">รับคำสั่งซื้อ</a>
+  <a href="#">รายการคำสั่งซื้อ</a>
+  <a href="#">สต็อก</a>
+</nav>
+
+<main class="page">
+  <h1 class="page-title">ตัวอย่างชิ้นส่วนใน style.css</h1>
+  <p class="muted">เปิดไฟล์นี้ใน Browser เพื่อดูว่าแต่ละคลาสหน้าตาเป็นอย่างไร คลาสทั้งหมดอธิบายไว้ใน DESIGN.md</p>
+
+  <section class="card">
+    <h2 class="section-title">ปุ่ม</h2>
+    <div class="actions">
+      <button class="btn-primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>บันทึกคำสั่งซื้อ</button>
+      <button class="btn" type="button">ล้างค่า</button>
+      <button class="btn btn-sm" type="button">แก้ไข</button>
+      <button class="btn-primary" type="button" disabled>ปุ่มที่กดไม่ได้</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">ช่องกรอก</h2>
+    <div class="form-grid">
+      <div class="field"><label for="c1">ชื่อลูกค้า</label><input id="c1" value="ลูกค้าสมมติ ก"></div>
+      <div class="field"><label for="c2">เบอร์โทร</label><input id="c2" placeholder="08x-xxx-xxxx"></div>
+      <div class="field"><label for="c3">ช่องทาง</label><select id="c3"><option>โทรสั่ง</option><option>online</option><option>walk-in</option><option>pre-order</option></select></div>
+      <div class="field"><span class="label">ชนิดใบ</span>
+        <div class="segmented"><input type="radio" name="leaf" id="l1" checked><label for="l1">ใบอ่อน</label><input type="radio" name="leaf" id="l2"><label for="l2">ใบแก่</label></div>
+      </div>
+      <div class="field"><label for="c4">จำนวน (กก.)</label><input id="c4" type="number" value="10" min="1"></div>
+      <div class="field"><label for="c5">สต็อกปัจจุบัน (กก.)</label><input id="c5" type="number" value="100" readonly><span class="field-help">อ่านอย่างเดียว · มาจากหน้าสต็อก</span></div>
+      <div class="field is-invalid"><label for="c6">ราคา/กก. (บาท)</label><input id="c6" type="number" value="-5" aria-invalid="true"><span class="field-error">ราคาต้องมากกว่า 0</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">ข้อความสถานะ</h2>
+    <div class="msg msg-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>สต็อกเพียงพอ · หลังจองเหลือ 90 กก.</span></div>
+    <div class="msg msg-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>สต็อกไม่พอ ต้องจัดหาเพิ่ม 10 กก.</span></div>
+    <div class="msg msg-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>กรอกข้อมูลไม่ถูกต้อง</span></div>
+    <div class="msg msg-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>บันทึกแล้ว ORD-004</span></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">การ์ดยอดเงิน</h2>
+    <div class="amounts">
+      <div class="amount"><span class="amount-label">ยอดคำสั่งซื้อ</span><b class="amount-value">฿500.00</b></div>
+      <div class="amount"><span class="amount-label">มัดจำ 50%</span><b class="amount-value">฿250.00</b></div>
+      <div class="amount"><span class="amount-label">ยอดคงเหลือ</span><b class="amount-value">฿250.00</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">ตาราง + ป้ายสถานะ</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>เลขที่</th><th>ลูกค้า</th><th class="num">กก.</th><th class="num">ยอดรวม</th><th>สถานะ</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>ORD-001</td><td>ลูกค้า ก</td><td class="num">10</td><td class="num">500</td><td><span class="pill pill-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>ชำระมัดจำแล้ว</span></td><td><button class="btn btn-sm" type="button">เปลี่ยนสถานะ</button></td></tr>
+          <tr><td>ORD-002</td><td>ลูกค้า ข</td><td class="num">20</td><td class="num">1,000</td><td><span class="pill pill-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>ระหว่างจัดส่ง</span></td><td><button class="btn btn-sm" type="button">รับเงิน</button></td></tr>
+          <tr><td>ORD-003</td><td>ลูกค้า ค</td><td class="num">5</td><td class="num">250</td><td><span class="pill pill-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>รอชำระมัดจำ</span></td><td><button class="btn btn-sm" type="button">รับเงิน</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
